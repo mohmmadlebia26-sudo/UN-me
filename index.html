@@ -545,6 +545,7 @@ const otherLanguage = document.getElementById("otherLanguage");
 const myLanguage = document.getElementById("myLanguage");
 const liveTextTop = document.getElementById("otherOriginal");
 const liveTextBottom = document.getElementById("myTranslation");
+
 function showListeningIndicator(target) {
   target.classList.add("active");
 }
@@ -578,12 +579,32 @@ let liveActiveSpeaker = null;
 
 });
 // عرض النص الأصلي في القسم المناسب
+
 function showLiveOriginal(text, speaker) {
   if (speaker === "other") {
     liveTextTop.textContent = text;
   } else {
     liveTextBottom.textContent = text;
   }
+}
+// ترجمة النص بين اللغتين
+async function translateLiveText(text, fromLang, toLang) {
+  const params = new URLSearchParams({
+    q: text,
+    langpair: `${fromLang}|${toLang}`
+  });
+
+  const response = await fetch(
+    `https://api.mymemory.translated.net/get?${params}`
+  );
+
+  const data = await response.json();
+
+  if (data.responseStatus !== 200) {
+    throw new Error("تعذرت الترجمة");
+  }
+
+  return data.responseData.translatedText;
 }
 </script>
 </body>
