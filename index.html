@@ -606,6 +606,19 @@ async function translateLiveText(text, fromLang, toLang) {
 
   return data.responseData.translatedText;
 }
+// نطق النص المترجم
+function speakLiveTranslation(text, language) {
+  return new Promise((resolve) => {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = language;
+    speech.rate = 0.9;
+
+    speech.onend = resolve;
+    speech.onerror = resolve;
+
+    speechSynthesis.speak(speech);
+  });
+}
 </script>
 </body>
 </html>
