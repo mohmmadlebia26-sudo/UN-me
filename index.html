@@ -401,7 +401,64 @@ footer {
 <footer>UN me · Understand Me</footer>
 
 </main>
+<section id="liveScreen" class="live-screen">
 
+  <!-- القسم العلوي -->
+  <div class="live-top">
+
+    <select id="otherLanguage" class="live-language">
+      <option value="ar">العربية</option>
+      <option value="en" selected>English</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+      <option value="nl">Nederlands</option>
+      <option value="hi">हिन्दी</option>
+      <option value="es">Español</option>
+      <option value="tr">Türkçe</option>
+      <option value="ja">日本語</option>
+      <option value="zh">中文</option>
+      <option value="ar-SD">السودانية</option>
+    </select>
+
+    <div class="live-text" id="otherOriginal"></div>
+
+    <button class="mic-icon" id="otherMic" type="button">
+      🎙
+    </button>
+
+  </div>
+
+  <!-- الفاصل الأوسط -->
+  <div class="live-middle">
+    <button class="swap-button" type="button">⇄</button>
+  </div>
+
+  <!-- القسم السفلي -->
+  <div class="live-bottom">
+
+    <div class="live-text" id="myTranslation"></div>
+
+    <button class="mic-icon" id="myMic" type="button">
+      🎙
+    </button>
+
+    <select id="myLanguage" class="live-language">
+      <option value="ar" selected>العربية</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+      <option value="nl">Nederlands</option>
+      <option value="hi">हिन्दी</option>
+      <option value="es">Español</option>
+      <option value="tr">Türkçe</option>
+      <option value="ja">日本語</option>
+      <option value="zh">中文</option>
+      <option value="ar-SD">السودانية</option>
+    </select>
+
+  </div>
+
+</section>
 
 <script>
 function openLiveScreen() {
