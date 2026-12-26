@@ -512,21 +512,26 @@ footer {
   🎧
 </div>
 
-    <div class="live-controls">
-  
-<select id="myLanguage" class="live-language">
-  <option value="ar" selected>العربية (Arabic)</option>
-  <option value="en">الإنجليزية (English)</option>
-  <option value="fr">الفرنسية (French)</option>
-  <option value="de">الألمانية (German)</option>
-  <option value="nl">الهولندية (Dutch)</option>
-  <option value="hi">الهندية (Hindi)</option>
-  <option value="es">الإسبانية (Spanish)</option>
-  <option value="tr">التركية (Turkish)</option>
-  <option value="ja">اليابانية (Japanese)</option>
-  <option value="zh">الصينية (Chinese)</option>
-  <option value="ar-SD">السودانية (Sudanese Arabic)</option>
-</select>
+    
+<div class="live-language-wrap">
+  <select id="myLanguage" class="language-source">
+    <option value="ar" selected>العربية (Arabic)</option>
+    <option value="en">الإنجليزية (English)</option>
+    <option value="fr">الفرنسية (French)</option>
+    <option value="de">الألمانية (German)</option>
+    <option value="nl">الهولندية (Dutch)</option>
+    <option value="hi">الهندية (Hindi)</option>
+    <option value="es">الإسبانية (Spanish)</option>
+    <option value="tr">التركية (Turkish)</option>
+    <option value="ja">اليابانية (Japanese)</option>
+    <option value="zh">الصينية (Chinese)</option>
+    <option value="ar-SD">السودانية (Sudanese Arabic)</option>
+  </select>
+  <button type="button" class="language-trigger" data-language="myLanguage">
+    العربية (Arabic) ▾
+  </button>
+</div>
+
 
 
   <button class="mic-icon" id="myMic" type="button">🎙</button>
