@@ -691,6 +691,7 @@ function startLiveRecognition(speaker) {
   liveRecognition.interimResults = true;
 
   liveActiveSpeaker = speaker;
+liveUtteranceStarted = false;
   liveListening = true;
 
   liveRecognition.onresult = function(event) {
