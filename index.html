@@ -577,6 +577,14 @@ let liveActiveSpeaker = null;
   }
 
 });
+// عرض النص الأصلي في القسم المناسب
+function showLiveOriginal(text, speaker) {
+  if (speaker === "other") {
+    liveTextTop.textContent = text;
+  } else {
+    liveTextBottom.textContent = text;
+  }
+}
 </script>
 </body>
 </html>
