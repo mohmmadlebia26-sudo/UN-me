@@ -557,12 +557,18 @@ function hideListeningIndicator(target) {
 // بدء محادثة جديدة
 document.getElementById("newConversationBtn").addEventListener("click", function () {
 
-  let liveAutoConversation = false;
-let liveProcessing = false;
-let liveListening = false;
-let liveRecognition = null;
-let liveRequestVersion = 0;
-let liveActiveSpeaker = null;
+  liveAutoConversation = false;
+  liveProcessing = false;
+  liveListening = false;
+  liveRequestVersion++;
+
+  if (liveRecognition) {
+    try {
+      liveRecognition.abort();
+    } catch (error) {}
+  }
+
+  liveRecognition = null;
 
   document.getElementById("otherOriginal").textContent = "";
   document.getElementById("myTranslation").textContent = "";
@@ -572,6 +578,9 @@ let liveActiveSpeaker = null;
 
   otherMic.classList.remove("listening");
   myMic.classList.remove("listening");
+
+  document.querySelector(".live-top").classList.remove("translating");
+  document.querySelector(".live-bottom").classList.remove("translating");
 
   if ("speechSynthesis" in window) {
     speechSynthesis.cancel();
