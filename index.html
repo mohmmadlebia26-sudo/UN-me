@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14213D">
+<title>UN me - Understand Me</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #F4F6FA;
+  color: #17243D;
+}
+
+.app {
+  width: 100%;
+  max-width: 500px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 22px 18px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 800;
+  direction: ltr;
+}
+
+.logo span {
+  color: #D8A936;
+}
+
+.profile {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.welcome {
+  background: linear-gradient(135deg, #17243D, #3157D5);
+  color: white;
+  padding: 27px 22px;
+  border-radius: 24px;
+  margin-bottom: 30px;
+  box-shadow: 0 12px 30px #17243D22;
+}
+
+.welcome h1 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: #E0E8FF;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.section-title {
+  font-size: 18px;
+  margin-bottom: 17px;
+}
+
+.features {
+  display: grid;
+  gap: 14px;
+}
+
+.feature {
+  width: 100%;
+  padding: 19px;
+  border: 1px solid #E9EDF4;
+  border-radius: 20px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: right;
+  color: #17243D;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.feature-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.voice { background: #E8EEFF; }
+.text { background: #FFF4D9; }
+.image { background: #E6F5F0; }
+
+.feature-info {
+  flex: 1;
+}
+
+.feature-info h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.feature-info p {
+  color: #8791A3;
+  font-size: 12px;
+}
+
+.arrow {
+  color: #D3A32D;
+  font-size: 23px;
+}
+
+.slogan {
+  margin-top: 30px;
+  background: #17243D;
+  color: white;
+  padding: 22px 15px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.slogan h3 {
+  font-size: 15px;
+  direction: ltr;
+}
+
+.slogan p {
+  color: #D8A936;
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+footer {
+  text-align: center;
+  color: #9AA3B2;
+  font-size: 11px;
+  margin-top: 30px;
+}
+
+/* Live Conversation */
+
+#liveScreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 99999;
+  display: none;
+  grid-template-rows: 1fr auto 1fr;
+  overflow: hidden;
+  background: #F5F7FC;
+}
+
+.live-top,
+.live-bottom {
+  min-height: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.live-top {
+  background: linear-gradient(145deg, #FFFDF7, #FFF4D9);
+  border-bottom: 2px solid #E6C66E;
+  transform: rotate(180deg);
+}
+
+.live-bottom {
+  background: linear-gradient(145deg, #FFFFFF, #EAF0FF);
+  border-top: 2px solid #A9BDF5;
+}
+
+.live-top h3,
+.live-bottom h3 {
+  font-size: 19px;
+}
+
+.live-top p,
+.live-bottom p {
+  color: #8290A7;
+  font-size: 12px;
+}
+
+.speech-box {
+  min-height: 55px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #FFFFFFE8;
+  box-shadow: 0 5px 18px #17243D0A;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.translation {
+  font-size: 19px;
+  font-weight: bold;
+  color: #17243D;
+}
+
+.other-translation {
+  border-right: 4px solid #D8A936;
+}
+
+.my-translation {
+  border-right: 4px solid #3157D5;
+}
+
+.live-middle {
+  padding: 12px;
+  background: #17243D;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.live-middle button {
+  border: none;
+  border-radius: 25px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.back-button {
+  background: transparent;
+  border: 1px solid #65738A !important;
+  color: white;
+}
+
+.live-languages {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  direction: ltr;
+}
+
+.live-languages span {
+  background: #263752;
+  border: 1px solid #52627B;
+  border-radius: 22px;
+  padding: 8px 13px;
+  font-size: 12px;
+}
+
+.swap-button {
+  background: #D8A936;
+  color: #17243D;
+}
+
+.start-button {
+  background: #D8A936;
+  color: #17243D;
+}
+
+.stop-button {
+  background: white;
+  color: #17243D;
+}
+
+@media (max-height: 650px) {
+  .live-top, .live-bottom {
+    padding: 9px;
+    gap: 6px;
+  }
+
+  .live-middle {
+    padding: 5px;
+    gap: 5px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<header>
+  <div class="logo"><span>UN</span> me</div>
+  <div class="profile">🌐</div>
+</header>
+
+<section class="welcome">
+  <h1>افهم العالم بطريقتك</h1>
+  <p>
+    تواصل مع الآخرين دون أن تكون اللغة عائقاً.
+    نحن هنا لنجعل الفهم أسهل.
+  </p>
+</section>
+
+<h2 class="section-title">ماذا تريد أن تترجم؟</h2>
+
+<section class="features">
+
+  <button class="feature" type="button" onclick="openLiveScreen()">
+    <div class="feature-icon voice">🎙️</div>
+    <div class="feature-info">
+      <h3>Live Translation</h3>
+      <p>ترجمة صوتية فورية بين شخصين</p>
+    </div>
+    <div class="arrow">‹</div>
+  </button>
+
+  <button class="feature" type="button">
+    <div class="feature-icon text">✍️</div>
+    <div class="feature-info">
+      <h3>Text Translation</h3>
+      <p>ترجمة النصوص بين اللغات</p>
+    </div>
+    <div class="arrow">‹</div>
+  </button>
+
+  <button class="feature" type="button">
+    <div class="feature-icon image">📷</div>
+    <div class="feature-info">
+      <h3>Image Translation</h3>
+      <p>ترجمة النصوص الموجودة في الصور</p>
+    </div>
+    <div class="arrow">‹</div>
+  </button>
+
+</section>
+
+<section class="slogan">
+  <h3>Different Languages. One Understanding.</h3>
+  <p>لغات مختلفة، وفهم واحد.</p>
+</section>
+
+<footer>UN me · Understand Me</footer>
+
+</main>
+
+<section id="liveScreen">
+
+  <div class="live-top">
+    <h3>الطرف الآخر</h3>
+    <p>Original Speech</p>
+
+    <div class="speech-box" id="otherOriginal">🎙️</div>
+    <div class="speech-box translation other-translation" id="otherTranslation">🌐</div>
+  </div>
+
+  <div class="live-middle">
+
+    <button class="back-button" type="button" onclick="closeLiveScreen()">
+      ← العودة
+    </button>
+
+    <div class="live-languages">
+      <span>العربية</span>
+      <button class="swap-button" type="button">⇄</button>
+      <span>English</span>
+    </div>
+
+    <button class="start-button" id="startLive" type="button">
+      🎙️ بدء المحادثة
+    </button>
+
+    <button class="stop-button" id="stopLive" type="button">
+      ⏹ إيقاف
+    </button>
+
+  </div>
+
+  <div class="live-bottom">
+    <h3>أنت</h3>
+    <p>Original Speech</p>
+
+    <div class="speech-box" id="myOriginal">🎙️</div>
+    <div class="speech-box translation my-translation" id="myTranslation">🌐</div>
+  </div>
+
+</section>
+
+<script>
+function openLiveScreen() {
+  document.getElementById("liveScreen").style.display = "grid";
+  document.body.style.overflow = "hidden";
+}
+
+function closeLiveScreen() {
+  document.getElementById("liveScreen").style.display = "none";
+  document.body.style.overflow = "";
+}
+</script>
+
+</body>
+</html>
