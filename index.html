@@ -700,9 +700,30 @@ function startLiveRecognition(speaker) {
       processLiveSentence(finalText.trim(), speaker);
     }
   };
+// تحديث حالة الميكروفون أثناء الاستماع
+liveRecognition.onstart = function() {
+  const mic = speaker === "other" ? otherMic : myMic;
+  const indicator = speaker === "other"
+    ? otherListeningIndicator
+    : myListeningIndicator;
 
+  mic.classList.add("listening");
+  showListeningIndicator(indicator);
+};
+
+liveRecognition.onend = function() {
+  const mic = speaker === "other" ? otherMic : myMic;
+  const indicator = speaker === "other"
+    ? otherListeningIndicator
+    : myListeningIndicator;
+
+  mic.classList.remove("listening");
+  hideListeningIndicator(indicator);
+  liveListening = false;
+};
   liveRecognition.start();
 }
+
 // معالجة الجملة وترجمتها ونطقها
 async function processLiveSentence(text, speaker) {
 
