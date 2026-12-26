@@ -555,8 +555,12 @@ function hideListeningIndicator(target) {
 // بدء محادثة جديدة
 document.getElementById("newConversationBtn").addEventListener("click", function () {
 
-  liveAutoConversation = false;
-  liveProcessing = false;
+  let liveAutoConversation = false;
+let liveProcessing = false;
+let liveListening = false;
+let liveRecognition = null;
+let liveRequestVersion = 0;
+let liveActiveSpeaker = null;
 
   document.getElementById("otherOriginal").textContent = "";
   document.getElementById("myTranslation").textContent = "";
