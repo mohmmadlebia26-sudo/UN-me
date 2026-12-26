@@ -203,61 +203,135 @@ footer {
   font-size: 19px;
 }
 
-.live-top p,
-.live-bottom p {
-  color: #8290A7;
-  font-size: 12px;
+
+.live-top,
+.live-bottom {
+  min-height: 0;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.live-top {
+  background: linear-gradient(145deg, #172554, #3157D5);
+  transform: rotate(180deg);
+  border-bottom: 2px solid #E6C66E;
+}
+
+.live-bottom {
+  background: linear-gradient(145deg, #FFFFFF, #EAF0FF);
+  border-top: 2px solid #D8A936;
+}
+
+.live-language {
+  width: min(85%, 320px);
+  padding: 12px;
+  border: 1px solid #D8A936;
+  border-radius: 14px;
+  background: white;
+  color: #172554;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
 }
 
 .speech-box {
-  min-height: 55px;
-  padding: 14px;
-  border-radius: 16px;
-  background: #FFFFFFE8;
-  box-shadow: 0 5px 18px #17243D0A;
+  width: 100%;
+  min-height: 70px;
+  max-height: 24vh;
+  padding: 16px;
+  border-radius: 20px;
+  background: #FFFFFFF2;
+  box-shadow: 0 5px 20px #00000012;
+  color: #17243D;
+  font-size: 18px;
   line-height: 1.8;
+  overflow-y: auto;
   overflow-wrap: anywhere;
 }
 
 .translation {
-  font-size: 19px;
+  border: 2px solid #D8A936;
+  font-size: 20px;
   font-weight: bold;
-  color: #17243D;
 }
 
 .other-translation {
-  border-right: 4px solid #D8A936;
+  border-right: 5px solid #D8A936;
 }
 
 .my-translation {
-  border-right: 4px solid #3157D5;
+  border-right: 5px solid #3157D5;
 }
 
 .live-middle {
-  padding: 12px;
+  min-height: 92px;
+  padding: 10px;
   background: #17243D;
   color: white;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 18px;
 }
 
 .live-middle button {
+  width: 52px;
+  height: 52px;
   border: none;
-  border-radius: 25px;
-  padding: 10px 18px;
-  font-size: 13px;
-  font-weight: bold;
+  border-radius: 50%;
+  font-size: 22px;
   cursor: pointer;
 }
 
-.back-button {
-  background: transparent;
-  border: 1px solid #65738A !important;
+.start-button,
+.mic-icon {
+  background: #3157D5;
   color: white;
 }
+
+.stop-button {
+  background: #A83232;
+  color: white;
+}
+
+.swap-button {
+  background: #D8A936;
+  color: #17243D;
+}
+
+.back-button {
+  background: #65738A;
+  color: white;
+}
+
+.mic-icon {
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 #3157D580;
+}
+
+.mic-icon.listening {
+  animation: micPulse 1.2s infinite;
+}
+
+@keyframes micPulse {
+  0% {
+    box-shadow: 0 0 0 0 #D8A936CC;
+  }
+  70% {
+    box-shadow: 0 0 0 18px #D8A93600;
+  }
+  100% {
+    box-shadow: 0 0 0 0 #D8A93600;
+  }
+}
+
+
 
 .live-languages {
   display: flex;
