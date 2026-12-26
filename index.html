@@ -548,12 +548,26 @@ function hideListeningIndicator(target) {
   target.classList.remove("active");
 }
 
-// تبديل اللغتين
-document.querySelector(".swap-button").addEventListener("click", function () {
-  const oldLanguage = otherLanguage.value;
-  otherLanguage.value = myLanguage.value;
-  myLanguage.value = oldLanguage;
-});</script>
+// بدء محادثة جديدة
+document.getElementById("newConversationBtn").addEventListener("click", function () {
 
+  liveAutoConversation = false;
+  liveProcessing = false;
+
+  document.getElementById("otherOriginal").textContent = "";
+  document.getElementById("myTranslation").textContent = "";
+
+  hideListeningIndicator(myListeningIndicator);
+  hideListeningIndicator(otherListeningIndicator);
+
+  otherMic.classList.remove("listening");
+  myMic.classList.remove("listening");
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+});
+</script>
 </body>
 </html>
