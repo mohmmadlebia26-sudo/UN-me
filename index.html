@@ -527,12 +527,12 @@ const myMic = document.getElementById("myMic");
 const otherLanguage = document.getElementById("otherLanguage");
 const myLanguage = document.getElementById("myLanguage");
 
-function showListeningIndicator() {
-  myListeningIndicator.classList.add("active");
+function showListeningIndicator(target) {
+  target.classList.add("active");
 }
 
-function hideListeningIndicator() {
-  myListeningIndicator.classList.remove("active");
+function hideListeningIndicator(target) {
+  target.classList.remove("active");
 }
 
 // تبديل اللغتين
