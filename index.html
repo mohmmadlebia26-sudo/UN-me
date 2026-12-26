@@ -780,6 +780,43 @@ async function processLiveSentence(text, speaker) {
     }
   }
 }
+// تشغيل وإيقاف المحادثة الصوتية
+function toggleLiveConversation(speaker) {
+
+  if (liveAutoConversation) {
+    liveAutoConversation = false;
+    liveProcessing = false;
+    liveListening = false;
+    liveRequestVersion++;
+
+    if (liveRecognition) {
+      liveRecognition.stop();
+    }
+
+    speechSynthesis.cancel();
+
+    otherMic.classList.remove("listening");
+    myMic.classList.remove("listening");
+
+    hideListeningIndicator(otherListeningIndicator);
+    hideListeningIndicator(myListeningIndicator);
+
+    return;
+  }
+
+  liveAutoConversation = true;
+  liveProcessing = false;
+
+  startLiveRecognition(speaker);
+}
+
+otherMic.addEventListener("click", function() {
+  toggleLiveConversation("other");
+});
+
+myMic.addEventListener("click", function() {
+  toggleLiveConversation("my");
+});
 </script>
 </body>
 </html>
