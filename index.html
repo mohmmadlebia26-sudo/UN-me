@@ -523,6 +523,14 @@ const myMic = document.getElementById("myMic");
 const otherLanguage = document.getElementById("otherLanguage");
 const myLanguage = document.getElementById("myLanguage");
 
+function showListeningIndicator() {
+  myListeningIndicator.classList.add("active");
+}
+
+function hideListeningIndicator() {
+  myListeningIndicator.classList.remove("active");
+}
+
 // تبديل اللغتين
 document.querySelector(".swap-button").addEventListener("click", function () {
   const oldLanguage = otherLanguage.value;
