@@ -656,6 +656,53 @@ function getLiveSpeechLanguage(language) {
 
   return languages[language] || language;
 }
+
+// تشغيل التعرف على الكلام
+function startLiveRecognition(speaker) {
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("المتصفح لا يدعم التعرف على الكلام");
+    return;
+  }
+
+  liveRecognition = new SpeechRecognition();
+  liveRecognition.lang = getLiveSpeechLanguage(
+    speaker === "other" ? otherLanguage.value : myLanguage.value
+  );
+
+  liveRecognition.continuous = false;
+  liveRecognition.interimResults = true;
+
+  liveActiveSpeaker = speaker;
+  liveListening = true;
+
+  liveRecognition.onresult = function(event) {
+    let finalText = "";
+    let interimText = "";
+
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const text = event.results[i][0].transcript;
+
+      if (event.results[i].isFinal) {
+        finalText += text;
+      } else {
+        interimText += text;
+      }
+    }
+
+    showLiveOriginal(finalText + interimText, speaker);
+
+    if (finalText.trim()) {
+      liveRecognition.stop();
+      processLiveSentence(finalText.trim(), speaker);
+    }
+  };
+
+  liveRecognition.start();
+}
 </script>
 </body>
 </html>
