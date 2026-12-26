@@ -705,7 +705,11 @@ function startLiveRecognition(speaker) {
         interimText += text;
       }
     }
-
+if ((finalText + interimText).trim() && !liveUtteranceStarted) {
+  liveTextTop.textContent = "";
+  liveTextBottom.textContent = "";
+  liveUtteranceStarted = true;
+}
     showLiveOriginal(finalText + interimText, speaker);
 
     if (finalText.trim()) {
