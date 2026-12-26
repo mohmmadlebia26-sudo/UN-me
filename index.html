@@ -703,6 +703,62 @@ function startLiveRecognition(speaker) {
 
   liveRecognition.start();
 }
+// معالجة الجملة وترجمتها ونطقها
+async function processLiveSentence(text, speaker) {
+
+  if (liveProcessing) return;
+
+  liveProcessing = true;
+  liveListening = false;
+
+  const requestVersion = ++liveRequestVersion;
+
+  const sourceLanguage =
+    speaker === "other" ? otherLanguage.value : myLanguage.value;
+
+  const targetLanguage =
+    speaker === "other" ? myLanguage.value : otherLanguage.value;
+
+  const targetPanel =
+    document.querySelector(
+      speaker === "other" ? ".live-bottom" : ".live-top"
+    );
+
+  targetPanel.classList.add("translating");
+
+  try {
+    const translatedText = await translateLiveText(
+      text,
+      getLiveLanguageCode(sourceLanguage),
+      getLiveLanguageCode(targetLanguage)
+    );
+
+    if (requestVersion !== liveRequestVersion) return;
+
+    showLiveTranslation(translatedText, speaker);
+
+    await speakLiveTranslation(
+      translatedText,
+      getLiveSpeechLanguage(targetLanguage)
+    );
+
+  } catch (error) {
+    if (requestVersion === liveRequestVersion) {
+      alert("تعذرت الترجمة. تحقق من اتصال الإنترنت.");
+    }
+
+  } finally {
+    if (requestVersion === liveRequestVersion) {
+      targetPanel.classList.remove("translating");
+      liveProcessing = false;
+
+      if (liveAutoConversation) {
+        const nextSpeaker = speaker === "other" ? "my" : "other";
+        startLiveRecognition(nextSpeaker);
+      }
+    }
+  }
+}
 </script>
 </body>
 </html>
