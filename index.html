@@ -652,6 +652,50 @@ const myMic = document.getElementById("myMic");
 
 const otherLanguage = document.getElementById("otherLanguage");
 const myLanguage = document.getElementById("myLanguage");
+
+// تشغيل قوائم اختيار اللغات المخصصة
+document.querySelectorAll(".language-trigger").forEach(trigger => {
+  trigger.addEventListener("click", function () {
+    const languageId = this.dataset.language;
+    const menu = document.getElementById(
+      languageId === "otherLanguage"
+        ? "otherLanguageMenu"
+        : "myLanguageMenu"
+    );
+
+    document.querySelectorAll(".language-menu").forEach(item => {
+      if (item !== menu) item.classList.remove("open");
+    });
+
+    menu.classList.toggle("open");
+  });
+});
+
+// اختيار اللغة وتحديث الزر
+document.querySelectorAll(".language-option").forEach(option => {
+  option.addEventListener("click", function () {
+    const wrapper = this.closest(".live-language-wrap");
+    const select = wrapper.querySelector(".language-source");
+    const trigger = wrapper.querySelector(".language-trigger");
+    const menu = wrapper.querySelector(".language-menu");
+
+    select.value = this.dataset.value;
+    trigger.textContent =
+      select.options[select.selectedIndex].text + " ▾";
+
+    menu.classList.remove("open");
+  });
+});
+
+// إغلاق القوائم عند الضغط خارجها
+document.addEventListener("click", function (event) {
+  if (!event.target.closest(".live-language-wrap")) {
+    document.querySelectorAll(".language-menu").forEach(menu => {
+      menu.classList.remove("open");
+    });
+  }
+});
+
 const liveTextTop = document.getElementById("otherOriginal");
 const liveTextBottom = document.getElementById("myTranslation");
 
