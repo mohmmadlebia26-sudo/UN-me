@@ -629,6 +629,14 @@ function showLiveTranslation(text, speaker) {
     liveTextTop.textContent = text;
   }
 }
+// تجهيز رمز اللغة لخدمة الترجمة
+function getLiveLanguageCode(language) {
+  if (language === "ar-SD") {
+    return "ar";
+  }
+
+  return language;
+}
 </script>
 </body>
 </html>
