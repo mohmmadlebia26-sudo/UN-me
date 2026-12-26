@@ -462,7 +462,23 @@ function closeLiveScreen() {
   document.getElementById("liveScreen").style.display = "none";
   document.body.style.overflow = "";
 }
-</script>
+// إعداد المحادثة المباشرة
+let liveAutoConversation = false;
+let liveProcessing = false;
+
+// عناصر شاشة المحادثة
+const otherMic = document.getElementById("otherMic");
+const myMic = document.getElementById("myMic");
+
+const otherLanguage = document.getElementById("otherLanguage");
+const myLanguage = document.getElementById("myLanguage");
+
+// تبديل اللغتين
+document.querySelector(".swap-button").addEventListener("click", function () {
+  const oldLanguage = otherLanguage.value;
+  otherLanguage.value = myLanguage.value;
+  myLanguage.value = oldLanguage;
+});</script>
 
 </body>
 </html>
