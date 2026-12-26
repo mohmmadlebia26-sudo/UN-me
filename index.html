@@ -637,6 +637,25 @@ function getLiveLanguageCode(language) {
 
   return language;
 }
+
+// تجهيز رمز اللغة للتعرف على الكلام
+function getLiveSpeechLanguage(language) {
+  const languages = {
+    "ar": "ar-SA",
+    "ar-SD": "ar-SA",
+    "en": "en-US",
+    "fr": "fr-FR",
+    "de": "de-DE",
+    "nl": "nl-NL",
+    "hi": "hi-IN",
+    "es": "es-ES",
+    "tr": "tr-TR",
+    "ja": "ja-JP",
+    "zh": "zh-CN"
+  };
+
+  return languages[language] || language;
+}
 </script>
 </body>
 </html>
