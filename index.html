@@ -606,6 +606,7 @@ async function translateLiveText(text, fromLang, toLang) {
 
   return data.responseData.translatedText;
 }
+
 // نطق النص المترجم
 function speakLiveTranslation(text, language) {
   return new Promise((resolve) => {
@@ -618,6 +619,15 @@ function speakLiveTranslation(text, language) {
 
     speechSynthesis.speak(speech);
   });
+}
+
+// عرض الترجمة في القسم المقابل
+function showLiveTranslation(text, speaker) {
+  if (speaker === "other") {
+    liveTextBottom.textContent = text;
+  } else {
+    liveTextTop.textContent = text;
+  }
 }
 </script>
 </body>
