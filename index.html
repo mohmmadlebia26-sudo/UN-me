@@ -403,60 +403,6 @@ footer {
 </main>
 
 
-<section id="liveScreen" class="live-screen">
-
-  <div class="live-top">
-
-    <select id="otherLanguage" class="live-language">
-      <option value="ar">العربية</option>
-      <option value="en" selected>English</option>
-      <option value="fr">Français</option>
-      <option value="de">Deutsch</option>
-      <option value="es">Español</option>
-      <option value="tr">Türkçe</option>
-      <option value="ja">日本語</option>
-      <option value="zh">中文</option>
-      <option value="ar-SD">السودانية</option>
-    </select>
-
-    <div class="speech-box" id="otherOriginal">...</div>
-    <div class="speech-box translation other-translation" id="otherTranslation">...</div>
-
-    <button class="mic-icon" id="otherMic" type="button">🎙️</button>
-
-  </div>
-
-  <div class="live-middle">
-    <button class="swap-button" type="button">⇄</button>
-    <button class="start-button" id="startLive" type="button">🎙️</button>
-    <button class="stop-button" id="stopLive" type="button">■</button>
-    <button class="back-button" type="button" onclick="closeLiveScreen()">✕</button>
-  </div>
-
-  <div class="live-bottom">
-
-    <select id="myLanguage" class="live-language">
-      <option value="ar" selected>العربية</option>
-      <option value="en">English</option>
-      <option value="fr">Français</option>
-      <option value="de">Deutsch</option>
-      <option value="es">Español</option>
-      <option value="tr">Türkçe</option>
-      <option value="ja">日本語</option>
-      <option value="zh">中文</option>
-      <option value="ar-SD">السودانية</option>
-    </select>
-
-    <div class="speech-box" id="myOriginal">...</div>
-    <div class="speech-box translation my-translation" id="myTranslation">...</div>
-
-    <button class="mic-icon" id="myMic" type="button">🎙️</button>
-
-  </div>
-
-</section>
-
-
 <script>
 function openLiveScreen() {
   document.getElementById("liveScreen").style.display = "grid";
