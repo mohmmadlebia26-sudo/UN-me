@@ -570,6 +570,44 @@ footer {
   box-shadow: 0 4px 12px #17243D22;
 }
 
+#copyTextResult {
+  position: relative;
+}
+
+#copyTextResult.copied::after {
+  content: "تم النسخ";
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #17243D;
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+  animation: copyPopup 1.6s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes copyPopup {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -12px);
+  }
+}
+
 @media (max-height: 650px) {
   .live-top, .live-bottom {
     padding: 9px;
