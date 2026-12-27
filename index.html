@@ -663,6 +663,162 @@ footer {
     gap: 5px;
   }
 }
+
+/* تنسيق شاشة الترجمة النصية */
+#textTranslationScreen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  direction: rtl;
+  overflow: visible;
+}
+
+/* قوائم اللغات */
+#textTranslationScreen .text-language-wrap {
+  position: relative;
+  width: 100%;
+}
+
+#textTranslationScreen .text-language-trigger {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  background: white;
+  font-size: 16px;
+  text-align: right;
+  cursor: pointer;
+}
+
+/* لون اللغة الأولى */
+#textTranslationScreen > .text-language-wrap:first-child .text-language-trigger {
+  border: 2px solid #dc3545;
+  color: #dc3545;
+}
+
+/* لون اللغة الثانية */
+#textTranslationScreen > .text-language-wrap:nth-of-type(2) .text-language-trigger {
+  border: 2px solid #198754;
+  color: #198754;
+}
+
+/* القوائم المنبثقة */
+#textTranslationScreen .text-language-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  left: 0;
+  z-index: 9999;
+  max-height: 45vh;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+  padding: 6px;
+}
+
+#textTranslationScreen .text-language-menu.open {
+  display: flex;
+  flex-direction: column;
+}
+
+#textTranslationScreen .text-language-option {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-bottom: 1px solid #eee;
+  background: white;
+  text-align: right;
+  font-size: 15px;
+}
+
+/* مربعا النص */
+#textTranslationScreen #textToTranslate,
+#textTranslationScreen #textTranslationResult {
+  display: block;
+  width: 100%;
+  min-height: 145px;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  background: white;
+  color: #222;
+  font-size: 17px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+#textTranslationScreen #textToTranslate {
+  border-right: 4px solid #dc3545;
+}
+
+#textTranslationScreen #textTranslationResult {
+  border-right: 4px solid #198754;
+}
+
+/* صف الأزرار */
+#textTranslationScreen .text-action-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+#textTranslationScreen .text-action-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#textTranslationScreen .text-action-row button,
+#textTranslationScreen .text-bottom-row button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#textTranslationScreen #translateTextButton {
+  background: #3157D5;
+  color: white;
+  min-width: 100px;
+}
+
+#textTranslationScreen .text-action-left button {
+  background: #f0f2f5;
+  color: #222;
+}
+
+/* الصف السفلي */
+#textTranslationScreen .text-bottom-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 5px;
+}
+
+#textTranslationScreen .text-back-button {
+  background: #eee;
+  color: #222;
+}
+
+#textTranslationScreen #swapTextLanguages {
+  background: #f0f2f5;
+  color: #3157D5;
+  font-size: 24px;
+}
 </style>
 </head>
 
