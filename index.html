@@ -866,6 +866,11 @@ function showListeningIndicator(target) {
   target.classList.add("active");
 }
 
+function closeTextTranslationScreen() {
+  document.getElementById("textTranslationScreen").style.display = "none";
+  document.body.style.overflow = "";
+}
+
 function hideListeningIndicator(target) {
   target.classList.remove("active");
 }
