@@ -746,6 +746,57 @@ function closeLiveScreen() {
   document.getElementById("liveScreen").style.display = "none";
   document.body.style.overflow = "";
 }
+// فتح شاشة الترجمة النصية
+function openTextTranslationScreen() {
+  document.getElementById("textTranslationScreen").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+// تبديل اللغتين
+document.getElementById("swapTextLanguages").addEventListener("click", function () {
+  const from = document.getElementById("textFromLanguage");
+  const to = document.getElementById("textToLanguage");
+
+  const oldFrom = from.value;
+  from.value = to.value;
+  to.value = oldFrom;
+});
+
+// تنفيذ الترجمة النصية
+document.getElementById("translateTextButton").addEventListener("click", async function () {
+  const text = document.getElementById("textToTranslate").value.trim();
+  const from = document.getElementById("textFromLanguage").value;
+  const to = document.getElementById("textToLanguage").value;
+  const result = document.getElementById("textTranslationResult");
+
+  if (!text) {
+    result.textContent = "اكتب النص أولاً";
+    return;
+  }
+
+  if (from === to) {
+    result.textContent = "اختر لغتين مختلفتين";
+    return;
+  }
+
+  this.disabled = true;
+  result.textContent = "جارٍ الترجمة...";
+
+  try {
+    const translated = await translateLiveText(
+      text,
+      getLiveLanguageCode(from),
+      getLiveLanguageCode(to)
+    );
+
+    result.textContent = translated;
+  } catch (error) {
+    result.textContent = "تعذرت الترجمة، حاول مرة أخرى";
+  }
+
+  this.disabled = false;
+});
+
 // إعداد المحادثة المباشرة
 let liveAutoConversation = false;
 let liveProcessing = false;
