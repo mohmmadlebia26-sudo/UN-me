@@ -844,11 +844,9 @@ footer {
  </div>
 
 </section>
+
+
 <section id="textTranslationScreen" class="text-translation-screen">
-
-   <button type="button" class="text-back-button" onclick="closeTextTranslationScreen()">←</button>
-
-  <div class="text-language-bar">
 
   <div class="text-language-wrap">
     <select id="textFromLanguage" class="language-source">
@@ -864,25 +862,23 @@ footer {
       <option value="zh">الصينية (Chinese)</option>
       <option value="ar-SD">السودانية (Sudanese Arabic)</option>
     </select>
-
     <button type="button" class="text-language-trigger" data-language="textFromLanguage">العربية (Arabic) ▾</button>
-
     <div class="text-language-menu" id="textFromLanguageMenu">
-      <button type="button" class="text-language-option" data-value="ar">العربية (Arabic)</button>
-      <button type="button" class="text-language-option" data-value="en">الإنجليزية (English)</button>
-      <button type="button" class="text-language-option" data-value="fr">الفرنسية (French)</button>
-      <button type="button" class="text-language-option" data-value="de">الألمانية (German)</button>
-      <button type="button" class="text-language-option" data-value="nl">الهولندية (Dutch)</button>
-      <button type="button" class="text-language-option" data-value="hi">الهندية (Hindi)</button>
-      <button type="button" class="text-language-option" data-value="es">الإسبانية (Spanish)</button>
-      <button type="button" class="text-language-option" data-value="tr">التركية (Turkish)</button>
-      <button type="button" class="text-language-option" data-value="ja">اليابانية (Japanese)</button>
-      <button type="button" class="text-language-option" data-value="zh">الصينية (Chinese)</button>
-      <button type="button" class="text-language-option" data-value="ar-SD">السودانية (Sudanese Arabic)</button>
+      <button class="text-language-option" data-value="ar">العربية (Arabic)</button>
+      <button class="text-language-option" data-value="en">الإنجليزية (English)</button>
+      <button class="text-language-option" data-value="fr">الفرنسية (French)</button>
+      <button class="text-language-option" data-value="de">الألمانية (German)</button>
+      <button class="text-language-option" data-value="nl">الهولندية (Dutch)</button>
+      <button class="text-language-option" data-value="hi">الهندية (Hindi)</button>
+      <button class="text-language-option" data-value="es">الإسبانية (Spanish)</button>
+      <button class="text-language-option" data-value="tr">التركية (Turkish)</button>
+      <button class="text-language-option" data-value="ja">اليابانية (Japanese)</button>
+      <button class="text-language-option" data-value="zh">الصينية (Chinese)</button>
+      <button class="text-language-option" data-value="ar-SD">السودانية (Sudanese Arabic)</button>
     </div>
   </div>
 
-  <button type="button" id="swapTextLanguages">⇄</button>
+  <textarea id="textToTranslate" placeholder="اكتب النص هنا"></textarea>
 
   <div class="text-language-wrap">
     <select id="textToLanguage" class="language-source">
@@ -898,36 +894,40 @@ footer {
       <option value="zh">الصينية (Chinese)</option>
       <option value="ar-SD">السودانية (Sudanese Arabic)</option>
     </select>
-
     <button type="button" class="text-language-trigger" data-language="textToLanguage">الإنجليزية (English) ▾</button>
-
     <div class="text-language-menu" id="textToLanguageMenu">
-      <button type="button" class="text-language-option" data-value="ar">العربية (Arabic)</button>
-      <button type="button" class="text-language-option" data-value="en">الإنجليزية (English)</button>
-      <button type="button" class="text-language-option" data-value="fr">الفرنسية (French)</button>
-      <button type="button" class="text-language-option" data-value="de">الألمانية (German)</button>
-      <button type="button" class="text-language-option" data-value="nl">الهولندية (Dutch)</button>
-      <button type="button" class="text-language-option" data-value="hi">الهندية (Hindi)</button>
-      <button type="button" class="text-language-option" data-value="es">الإسبانية (Spanish)</button>
-      <button type="button" class="text-language-option" data-value="tr">التركية (Turkish)</button>
-      <button type="button" class="text-language-option" data-value="ja">اليابانية (Japanese)</button>
-      <button type="button" class="text-language-option" data-value="zh">الصينية (Chinese)</button>
-      <button type="button" class="text-language-option" data-value="ar-SD">السودانية (Sudanese Arabic)</button>
+      <button class="text-language-option" data-value="ar">العربية (Arabic)</button>
+      <button class="text-language-option" data-value="en">الإنجليزية (English)</button>
+      <button class="text-language-option" data-value="fr">الفرنسية (French)</button>
+      <button class="text-language-option" data-value="de">الألمانية (German)</button>
+      <button class="text-language-option" data-value="nl">الهولندية (Dutch)</button>
+      <button class="text-language-option" data-value="hi">الهندية (Hindi)</button>
+      <button class="text-language-option" data-value="es">الإسبانية (Spanish)</button>
+      <button class="text-language-option" data-value="tr">التركية (Turkish)</button>
+      <button class="text-language-option" data-value="ja">اليابانية (Japanese)</button>
+      <button class="text-language-option" data-value="zh">الصينية (Chinese)</button>
+      <button class="text-language-option" data-value="ar-SD">السودانية (Sudanese Arabic)</button>
     </div>
   </div>
 
-</div>
-
-  <textarea id="textToTranslate" placeholder="اكتب النص هنا"></textarea>
-
-  <button type="button" id="translateTextButton">ترجمة</button>
-
   <div id="textTranslationResult"></div>
-<div class="text-result-actions">
-  <button type="button" id="speakTextResult" title="نطق الترجمة">🔊</button>
-  <button type="button" id="copyTextResult" title="نسخ الترجمة">📋</button>
-</div>
+
+  <div class="text-action-row">
+    <button type="button" id="translateTextButton">ترجمة</button>
+    <div class="text-action-left">
+      <button type="button" id="micTextInput">🎙</button>
+      <button type="button" id="copyTextResult">📋</button>
+      <button type="button" id="speakTextResult">🔊</button>
+    </div>
+  </div>
+
+  <div class="text-bottom-row">
+    <button type="button" class="text-back-button" onclick="closeTextTranslationScreen()">رجوع</button>
+    <button type="button" id="swapTextLanguages">⇄</button>
+  </div>
+
 </section>
+
 <script>
 function openLiveScreen() {
   document.getElementById("liveScreen").style.display = "grid";
