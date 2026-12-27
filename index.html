@@ -931,8 +931,13 @@ document.getElementById("copyTextResult").addEventListener("click", async functi
 
   try {
     await navigator.clipboard.writeText(text);
-    this.textContent = "✓";
-    setTimeout(() => this.textContent = "▢", 1500);
+    this.classList.remove("copied");
+void this.offsetWidth;
+this.classList.add("copied");
+
+setTimeout(() => {
+  this.classList.remove("copied");
+}, 1600);
   } catch (error) {
     alert("تعذر النسخ");
   }
