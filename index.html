@@ -1645,6 +1645,58 @@ otherMic.addEventListener("click", function() {
 myMic.addEventListener("click", function() {
   toggleLiveConversation("my");
 });
+
+/* تشغيل الميكروفون في الترجمة النصية */
+(function () {
+  const micButton = document.getElementById("micTextInput");
+  const textInput = document.getElementById("textToTranslate");
+
+  if (!micButton || !textInput) return;
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    micButton.addEventListener("click", function () {
+      alert("المتصفح لا يدعم التعرف على الكلام.");
+    });
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  micButton.addEventListener("click", function () {
+    recognition.lang = getLiveSpeechLanguage(
+      document.getElementById("textFromLanguage").value
+    );
+
+    try {
+      recognition.start();
+      micButton.textContent = "⏳";
+    } catch (error) {
+      console.log("Microphone:", error);
+    }
+  });
+
+  recognition.onresult = function (event) {
+    const spokenText = event.results[0][0].transcript;
+
+    textInput.value +=
+      (textInput.value.trim() ? " " : "") + spokenText;
+  };
+
+  recognition.onerror = function (event) {
+    console.log("Speech error:", event.error);
+  };
+
+  recognition.onend = function () {
+    micButton.textContent = "🎙";
+  };
+})();
+
 </script>
 </body>
 </html>
