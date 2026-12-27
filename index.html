@@ -1102,46 +1102,7 @@ function openTextTranslationScreen() {
 
 // تبديل اللغتين وتحديث أسماء الأزرار
 function updateTextLanguageButtons() {
-  document.querySelectorAll(".text-language-trigger").forEach(trigger => {
-    const select = document.getElementById(trigger.dataset.language);
-    trigger.textContent =
-      select.options[select.selectedIndex].text + " ▾";
-  });
-}
-
-document.querySelectorAll(".text-language-trigger").forEach(trigger => {
-  trigger.addEventListener("click", function () {
-    const id = this.dataset.language;
-    const menu = document.getElementById(id + "Menu");
-
-    document.querySelectorAll(".text-language-menu").forEach(item => {
-      if (item !== menu) item.classList.remove("open");
-    });
-
-    menu.classList.toggle("open");
-  });
-});
-
-document.querySelectorAll(".text-language-option").forEach(option => {
-  option.addEventListener("click", function () {
-    const menu = this.closest(".text-language-menu");
-    const id = menu.id.replace("Menu", "");
-    const select = document.getElementById(id);
-
-    select.value = this.dataset.value;
-    updateTextLanguageButtons();
-    menu.classList.remove("open");
-  });
-});
-
-document.addEventListener("click", function (event) {
-  if (!event.target.closest(".text-language-wrap")) {
-    document.querySelectorAll(".text-language-menu").forEach(menu => {
-      menu.classList.remove("open");
-    });
-  }
-});
-
+  
 document.getElementById("swapTextLanguages").addEventListener("click", function () {
   const from = document.getElementById("textFromLanguage");
   const to = document.getElementById("textToLanguage");
