@@ -805,36 +805,74 @@ footer {
    <button type="button" class="text-back-button" onclick="closeTextTranslationScreen()">←</button>
 
   <div class="text-language-bar">
-    <select id="textFromLanguage">
-      <option value="ar" selected>العربية</option>
-      <option value="en">الإنجليزية</option>
-      <option value="fr">الفرنسية</option>
-      <option value="de">الألمانية</option>
-      <option value="nl">الهولندية</option>
-      <option value="hi">الهندية</option>
-      <option value="es">الإسبانية</option>
-      <option value="tr">التركية</option>
-      <option value="ja">اليابانية</option>
-      <option value="zh">الصينية</option>
-      <option value="ar-SD">السودانية</option>
+
+  <div class="text-language-wrap">
+    <select id="textFromLanguage" class="language-source">
+      <option value="ar" selected>العربية (Arabic)</option>
+      <option value="en">الإنجليزية (English)</option>
+      <option value="fr">الفرنسية (French)</option>
+      <option value="de">الألمانية (German)</option>
+      <option value="nl">الهولندية (Dutch)</option>
+      <option value="hi">الهندية (Hindi)</option>
+      <option value="es">الإسبانية (Spanish)</option>
+      <option value="tr">التركية (Turkish)</option>
+      <option value="ja">اليابانية (Japanese)</option>
+      <option value="zh">الصينية (Chinese)</option>
+      <option value="ar-SD">السودانية (Sudanese Arabic)</option>
     </select>
 
-    <button type="button" id="swapTextLanguages">⇄</button>
+    <button type="button" class="text-language-trigger" data-language="textFromLanguage">العربية (Arabic) ▾</button>
 
-    <select id="textToLanguage">
-      <option value="ar">العربية</option>
-      <option value="en" selected>الإنجليزية</option>
-      <option value="fr">الفرنسية</option>
-      <option value="de">الألمانية</option>
-      <option value="nl">الهولندية</option>
-      <option value="hi">الهندية</option>
-      <option value="es">الإسبانية</option>
-      <option value="tr">التركية</option>
-      <option value="ja">اليابانية</option>
-      <option value="zh">الصينية</option>
-      <option value="ar-SD">السودانية</option>
-    </select>
+    <div class="text-language-menu" id="textFromLanguageMenu">
+      <button type="button" class="text-language-option" data-value="ar">العربية (Arabic)</button>
+      <button type="button" class="text-language-option" data-value="en">الإنجليزية (English)</button>
+      <button type="button" class="text-language-option" data-value="fr">الفرنسية (French)</button>
+      <button type="button" class="text-language-option" data-value="de">الألمانية (German)</button>
+      <button type="button" class="text-language-option" data-value="nl">الهولندية (Dutch)</button>
+      <button type="button" class="text-language-option" data-value="hi">الهندية (Hindi)</button>
+      <button type="button" class="text-language-option" data-value="es">الإسبانية (Spanish)</button>
+      <button type="button" class="text-language-option" data-value="tr">التركية (Turkish)</button>
+      <button type="button" class="text-language-option" data-value="ja">اليابانية (Japanese)</button>
+      <button type="button" class="text-language-option" data-value="zh">الصينية (Chinese)</button>
+      <button type="button" class="text-language-option" data-value="ar-SD">السودانية (Sudanese Arabic)</button>
+    </div>
   </div>
+
+  <button type="button" id="swapTextLanguages">⇄</button>
+
+  <div class="text-language-wrap">
+    <select id="textToLanguage" class="language-source">
+      <option value="ar">العربية (Arabic)</option>
+      <option value="en" selected>الإنجليزية (English)</option>
+      <option value="fr">الفرنسية (French)</option>
+      <option value="de">الألمانية (German)</option>
+      <option value="nl">الهولندية (Dutch)</option>
+      <option value="hi">الهندية (Hindi)</option>
+      <option value="es">الإسبانية (Spanish)</option>
+      <option value="tr">التركية (Turkish)</option>
+      <option value="ja">اليابانية (Japanese)</option>
+      <option value="zh">الصينية (Chinese)</option>
+      <option value="ar-SD">السودانية (Sudanese Arabic)</option>
+    </select>
+
+    <button type="button" class="text-language-trigger" data-language="textToLanguage">الإنجليزية (English) ▾</button>
+
+    <div class="text-language-menu" id="textToLanguageMenu">
+      <button type="button" class="text-language-option" data-value="ar">العربية (Arabic)</button>
+      <button type="button" class="text-language-option" data-value="en">الإنجليزية (English)</button>
+      <button type="button" class="text-language-option" data-value="fr">الفرنسية (French)</button>
+      <button type="button" class="text-language-option" data-value="de">الألمانية (German)</button>
+      <button type="button" class="text-language-option" data-value="nl">الهولندية (Dutch)</button>
+      <button type="button" class="text-language-option" data-value="hi">الهندية (Hindi)</button>
+      <button type="button" class="text-language-option" data-value="es">الإسبانية (Spanish)</button>
+      <button type="button" class="text-language-option" data-value="tr">التركية (Turkish)</button>
+      <button type="button" class="text-language-option" data-value="ja">اليابانية (Japanese)</button>
+      <button type="button" class="text-language-option" data-value="zh">الصينية (Chinese)</button>
+      <button type="button" class="text-language-option" data-value="ar-SD">السودانية (Sudanese Arabic)</button>
+    </div>
+  </div>
+
+</div>
 
   <textarea id="textToTranslate" placeholder="اكتب النص هنا"></textarea>
 
