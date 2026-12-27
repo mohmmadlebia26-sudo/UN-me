@@ -431,6 +431,125 @@ footer {
   }
 }
 
+/* تصميم شاشة الترجمة النصية */
+
+.text-translation-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px;
+  background: #F4F6FA;
+  overflow-y: auto;
+  font-family: Arial, sans-serif;
+}
+
+.screen-brand {
+  background: linear-gradient(135deg, #17243D, #3157D5);
+  color: white;
+  padding: 20px 15px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 10px 25px #17243D22;
+}
+
+.screen-brand-logo {
+  font-size: 29px;
+  font-weight: 800;
+  direction: ltr;
+}
+
+.screen-brand-logo span {
+  color: #D8A936;
+}
+
+.screen-brand p {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #E0E8FF;
+  direction: ltr;
+}
+
+.screen-brand small {
+  display: block;
+  margin-top: 6px;
+  color: #D8A936;
+  font-size: 12px;
+}
+
+.text-back-button {
+  align-self: flex-start;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #E9EDF4;
+  border-radius: 13px;
+  background: white;
+  color: #17243D;
+  font-size: 24px;
+}
+
+.text-language-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.text-language-bar select {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 7px;
+  border: 1px solid #E1E6EF;
+  border-radius: 13px;
+  background: white;
+  color: #17243D;
+  font-size: 14px;
+}
+
+#swapTextLanguages {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 13px;
+  background: #E8EEFF;
+  color: #3157D5;
+  font-size: 23px;
+}
+
+#textToTranslate,
+#textTranslationResult {
+  width: 100%;
+  min-height: 150px;
+  padding: 18px;
+  border: 1px solid #E9EDF4;
+  border-radius: 20px;
+  background: white;
+  color: #17243D;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  resize: vertical;
+  box-shadow: 0 5px 18px #17243D0A;
+}
+
+#translateTextButton {
+  padding: 15px;
+  border: 0;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #3157D5, #17243D);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 7px 18px #3157D533;
+}
+
+#textTranslationResult {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
 @media (max-height: 650px) {
   .live-top, .live-bottom {
     padding: 9px;
