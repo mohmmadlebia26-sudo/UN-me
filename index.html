@@ -869,6 +869,37 @@ document.getElementById("translateTextButton").addEventListener("click", async f
   this.disabled = false;
 });
 
+// نطق النص المترجم
+document.getElementById("speakTextResult").addEventListener("click", function () {
+  const text = document.getElementById("textTranslationResult").textContent.trim();
+  const language = document.getElementById("textToLanguage").value;
+
+  if (!text || text === "جارٍ الترجمة...") return;
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = getLiveSpeechLanguage(language);
+  speech.rate = 0.9;
+
+  speechSynthesis.speak(speech);
+});
+
+// نسخ النص المترجم
+document.getElementById("copyTextResult").addEventListener("click", async function () {
+  const text = document.getElementById("textTranslationResult").textContent.trim();
+
+  if (!text || text === "جارٍ الترجمة...") return;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    this.textContent = "✓";
+    setTimeout(() => this.textContent = "▢", 1500);
+  } catch (error) {
+    alert("تعذر النسخ");
+  }
+});
+
 // إعداد المحادثة المباشرة
 let liveAutoConversation = false;
 let liveProcessing = false;
