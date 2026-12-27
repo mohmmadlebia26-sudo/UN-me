@@ -624,7 +624,47 @@ footer {
  </div>
 
 </section>
+<section id="textTranslationScreen" class="text-translation-screen">
 
+  <div class="text-language-bar">
+    <select id="textFromLanguage">
+      <option value="ar" selected>العربية</option>
+      <option value="en">الإنجليزية</option>
+      <option value="fr">الفرنسية</option>
+      <option value="de">الألمانية</option>
+      <option value="nl">الهولندية</option>
+      <option value="hi">الهندية</option>
+      <option value="es">الإسبانية</option>
+      <option value="tr">التركية</option>
+      <option value="ja">اليابانية</option>
+      <option value="zh">الصينية</option>
+      <option value="ar-SD">السودانية</option>
+    </select>
+
+    <button type="button" id="swapTextLanguages">⇄</button>
+
+    <select id="textToLanguage">
+      <option value="ar">العربية</option>
+      <option value="en" selected>الإنجليزية</option>
+      <option value="fr">الفرنسية</option>
+      <option value="de">الألمانية</option>
+      <option value="nl">الهولندية</option>
+      <option value="hi">الهندية</option>
+      <option value="es">الإسبانية</option>
+      <option value="tr">التركية</option>
+      <option value="ja">اليابانية</option>
+      <option value="zh">الصينية</option>
+      <option value="ar-SD">السودانية</option>
+    </select>
+  </div>
+
+  <textarea id="textToTranslate" placeholder="اكتب النص هنا"></textarea>
+
+  <button type="button" id="translateTextButton">ترجمة</button>
+
+  <div id="textTranslationResult"></div>
+
+</section>
 <script>
 function openLiveScreen() {
   document.getElementById("liveScreen").style.display = "grid";
