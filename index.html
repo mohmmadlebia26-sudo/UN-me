@@ -1351,7 +1351,7 @@ async function scanImageText() {
     worker = await Tesseract.createWorker("eng");
 
     await worker.setParameters({
-      tessedit_pageseg_mode: "11"
+      tessedit_pageseg_mode: "8"
     });
 
     const recognition = await worker.recognize(canvas);
