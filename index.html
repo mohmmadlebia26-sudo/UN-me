@@ -873,7 +873,68 @@ footer {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
+/* شاشة الترجمة بالكاميرا */
+#imageTranslationScreen {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: #F4F6FA;
+  color: #17243D;
+  min-height: 80vh;
+  direction: rtl;
+}
 
+#imageTranslationScreen .camera-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #17243D;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+#cameraVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#cameraOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#imageTranslationScreen select,
+#imageTranslationScreen button {
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+#imageTranslationScreen select {
+  padding: 8px;
+  border: 1px solid #D8A936;
+  background: white;
+  color: #17243D;
+}
+
+#imageTranslationScreen button {
+  border: none;
+  padding: 10px 16px;
+  background: #3157D5;
+  color: white;
+  font-weight: bold;
+}
+
+#cameraStatus {
+  text-align: center;
+  font-size: 14px;
+  color: #17243D;
+}
 </style>
 </head>
 
