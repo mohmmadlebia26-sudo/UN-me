@@ -664,60 +664,58 @@ footer {
   }
 }
 
-/* تنسيق شاشة الترجمة النصية */
+
+/* تنسيق شاشة الترجمة النصية - هوية UN me */
+
 #textTranslationScreen {
   display: none;
   flex-direction: column;
-  gap: 12px;
-  padding: 15px;
+  gap: 14px;
+  padding: 16px;
   direction: rtl;
-  overflow: visible;
+  overflow-y: auto;
+  background: #F4F6FA;
+  color: #17243D;
+  font-family: Arial, sans-serif;
 }
 
 /* قوائم اللغات */
+
 #textTranslationScreen .text-language-wrap {
   position: relative;
   width: 100%;
+  z-index: 30;
 }
 
 #textTranslationScreen .text-language-trigger {
   width: 100%;
   min-height: 48px;
-  padding: 10px 14px;
-  border: 1px solid #ccc;
-  border-radius: 12px;
-  background: white;
-  font-size: 16px;
+  padding: 12px 14px;
+  border: 1px solid #D9B65B;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #17243D, #3157D5);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: Arial, sans-serif;
   text-align: right;
   cursor: pointer;
+  box-shadow: 0 4px 12px #17243D18;
 }
 
-/* لون اللغة الأولى */
-#textTranslationScreen > .text-language-wrap:first-child .text-language-trigger {
-  border: 2px solid #dc3545;
-  color: #dc3545;
-}
-
-/* لون اللغة الثانية */
-#textTranslationScreen > .text-language-wrap:nth-of-type(2) .text-language-trigger {
-  border: 2px solid #198754;
-  color: #198754;
-}
-
-/* القوائم المنبثقة */
 #textTranslationScreen .text-language-menu {
   display: none;
   position: absolute;
   top: calc(100% + 5px);
   right: 0;
   left: 0;
-  z-index: 9999;
+  z-index: 10000;
   max-height: 45vh;
   overflow-y: auto;
-  background: white;
-  border: 1px solid #ddd;
+  background: #FFFFFF;
+  border: 1px solid #D9B65B;
   border-radius: 12px;
-  box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+  box-shadow: 0 8px 24px #17243D33;
   padding: 6px;
 }
 
@@ -727,41 +725,59 @@ footer {
 }
 
 #textTranslationScreen .text-language-option {
+  display: block;
   width: 100%;
+  min-height: 42px;
   padding: 12px;
   border: none;
-  border-bottom: 1px solid #eee;
-  background: white;
+  border-bottom: 1px solid #E9EDF4;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #17243D;
   text-align: right;
   font-size: 15px;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+}
+
+#textTranslationScreen .text-language-option:hover,
+#textTranslationScreen .text-language-option:active {
+  background: #E8EEFF;
+  color: #3157D5;
 }
 
 /* مربعا النص */
+
 #textTranslationScreen #textToTranslate,
 #textTranslationScreen #textTranslationResult {
   display: block;
   width: 100%;
   min-height: 145px;
   box-sizing: border-box;
-  padding: 14px;
-  border: 1px solid #ccc;
-  border-radius: 12px;
-  background: white;
-  color: #222;
+  padding: 16px;
+  border: 1px solid #DCE3F2;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: #17243D;
+  font-family: Arial, sans-serif;
   font-size: 17px;
   line-height: 1.7;
   resize: vertical;
+  box-shadow: 0 5px 18px #17243D0A;
 }
 
 #textTranslationScreen #textToTranslate {
-  border-right: 4px solid #dc3545;
+  border-right: 4px solid #3157D5;
 }
 
 #textTranslationScreen #textTranslationResult {
-  border-right: 4px solid #198754;
+  border-right: 4px solid #D8A936;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 /* صف الأزرار */
+
 #textTranslationScreen .text-action-row {
   display: flex;
   flex-direction: row;
@@ -783,42 +799,49 @@ footer {
   min-height: 44px;
   padding: 8px 13px;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 18px;
   cursor: pointer;
 }
 
 #textTranslationScreen #translateTextButton {
-  background: #3157D5;
-  color: white;
   min-width: 100px;
+  background: linear-gradient(135deg, #3157D5, #17243D);
+  color: #FFFFFF;
+  font-weight: bold;
+  box-shadow: 0 5px 14px #3157D533;
 }
 
 #textTranslationScreen .text-action-left button {
-  background: #f0f2f5;
-  color: #222;
+  background: #E8EEFF;
+  color: #3157D5;
+  border: 1px solid #DCE3F2;
 }
 
 /* الصف السفلي */
+
 #textTranslationScreen .text-bottom-row {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  margin-top: 5px;
+  margin-top: 3px;
 }
 
 #textTranslationScreen .text-back-button {
-  background: #eee;
-  color: #222;
+  background: #FFFFFF;
+  color: #17243D;
+  border: 1px solid #DCE3F2;
 }
 
 #textTranslationScreen #swapTextLanguages {
-  background: #f0f2f5;
+  background: #FFF4D9;
   color: #3157D5;
+  border: 1px solid #E8D49C;
   font-size: 24px;
 }
+
 </style>
 </head>
 
