@@ -842,6 +842,38 @@ footer {
   font-size: 24px;
 }
 
+/* ضبط ظهور القوائم المنبثقة داخل شاشة الترجمة */
+
+#textTranslationScreen .text-language-wrap {
+  position: relative;
+  z-index: 30;
+}
+
+/* القائمة المفتوحة تظهر فوق بقية العناصر */
+#textTranslationScreen .text-language-wrap:has(.text-language-menu.open) {
+  z-index: 20000;
+}
+
+/* القائمة العلوية */
+#textTranslationScreen #textFromLanguageMenu {
+  top: calc(100% + 5px);
+  bottom: auto;
+  max-height: min(30vh, 240px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* القائمة السفلية: تفتح إلى الأعلى */
+#textTranslationScreen #textToLanguageMenu {
+  top: auto;
+  bottom: calc(100% + 5px);
+  max-height: min(30vh, 240px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
 </style>
 </head>
 
