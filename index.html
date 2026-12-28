@@ -1248,6 +1248,65 @@ footer {
 
 </section>
 <script>
+let imageCameraStream = null;
+
+// فتح شاشة ترجمة الصور
+function openImageTranslationScreen() {
+  document.getElementById("imageTranslationScreen").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+// تشغيل كاميرا الهاتف
+async function startImageCamera() {
+  const video = document.getElementById("cameraVideo");
+  const status = document.getElementById("cameraStatus");
+  const button = document.getElementById("cameraStartButton");
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    status.textContent = "المتصفح لا يدعم تشغيل الكاميرا";
+    return;
+  }
+
+  try {
+    status.textContent = "جارٍ تشغيل الكاميرا...";
+    button.disabled = true;
+
+    imageCameraStream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: { ideal: "environment" }
+      },
+      audio: false
+    });
+
+    video.srcObject = imageCameraStream;
+    await video.play();
+
+    status.textContent = "الكاميرا تعمل الآن";
+    button.textContent = "إعادة تشغيل الكاميرا";
+
+  } catch (error) {
+    status.textContent = "تعذر تشغيل الكاميرا. تحقق من إذن الكاميرا.";
+    console.log("Camera error:", error);
+  }
+
+  button.disabled = false;
+}
+
+// إيقاف الكاميرا وإغلاق الشاشة
+function closeImageTranslationScreen() {
+  if (imageCameraStream) {
+    imageCameraStream.getTracks().forEach(track => track.stop());
+    imageCameraStream = null;
+  }
+
+  document.getElementById("cameraVideo").srcObject = null;
+  document.getElementById("imageTranslationScreen").style.display = "none";
+  document.body.style.overflow = "";
+  document.getElementById("cameraStatus").textContent =
+    "اضغط تشغيل الكاميرا للبدء";
+  document.getElementById("cameraStartButton").textContent =
+    "تشغيل الكاميرا";
+}
 function openLiveScreen() {
   document.getElementById("liveScreen").style.display = "grid";
   document.body.style.overflow = "hidden";
