@@ -1256,6 +1256,16 @@ footer {
 
 <script>
 let imageCameraStream = null;
+// اختبار محرك قراءة النصوص
+function testOCRLibrary() {
+  const status = document.getElementById("cameraStatus");
+
+  if (typeof Tesseract !== "undefined") {
+    status.textContent = "محرك قراءة النصوص جاهز";
+  } else {
+    status.textContent = "تعذر تحميل محرك قراءة النصوص";
+  }
+}
 
 // فتح شاشة ترجمة الصور
 function openImageTranslationScreen() {
