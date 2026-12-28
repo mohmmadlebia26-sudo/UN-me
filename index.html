@@ -1102,7 +1102,12 @@ function openTextTranslationScreen() {
 
 // تبديل اللغتين وتحديث أسماء الأزرار
 function updateTextLanguageButtons() {
-  
+    document.querySelectorAll(".text-language-trigger").forEach(trigger => {
+    const select = document.getElementById(trigger.dataset.language);
+    trigger.textContent =
+      select.options[select.selectedIndex].text + " ▾";
+  });
+}
 document.getElementById("swapTextLanguages").addEventListener("click", function () {
   const from = document.getElementById("textFromLanguage");
   const to = document.getElementById("textToLanguage");
