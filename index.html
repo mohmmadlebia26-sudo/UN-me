@@ -1313,7 +1313,7 @@ async function startImageCamera() {
 
   button.disabled = false;
 }
-// قراءة النص من إطار الكاميرا
+// قراءة النص من كامل إطار الكاميرا
 async function scanImageText() {
   const video = document.getElementById("cameraVideo");
   const status = document.getElementById("cameraStatus");
@@ -1324,27 +1324,51 @@ async function scanImageText() {
     return;
   }
 
+  if (!video.videoWidth || !video.videoHeight) {
+    status.textContent = "انتظر حتى تظهر صورة الكاميرا";
+    return;
+  }
+
+  let worker = null;
+
   try {
-    status.textContent = "جارٍ قراءة النص...";
+    status.textContent = "جارٍ تحسين الصورة وقراءة النص...";
 
     const canvas = document.createElement("canvas");
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
+    canvas.width = Math.round(video.videoWidth * 1.5);
+    canvas.height = Math.round(video.videoHeight * 1.5);
 
     const context = canvas.getContext("2d");
-    context.drawImage(video, 0, 0);
+    context.filter = "grayscale(1) contrast(1.5)";
+    context.drawImage(
+      video,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
 
-    const worker = await Tesseract.createWorker("eng");
+    worker = await Tesseract.createWorker("eng");
+
+    await worker.setParameters({
+      tessedit_pageseg_mode: "11"
+    });
+
     const recognition = await worker.recognize(canvas);
 
-    result.textContent = recognition.data.text || "لم يتم العثور على نص";
-
-    await worker.terminate();
+    result.textContent =
+      recognition.data.text.trim() || "لم يتم العثور على نص";
 
     status.textContent = "اكتملت قراءة النص";
+
   } catch (error) {
     status.textContent = "حدث خطأ أثناء قراءة النص";
     console.log("OCR error:", error);
+
+  } finally {
+    if (worker) {
+      await worker.terminate();
+    }
   }
 }
 // إيقاف الكاميرا وإغلاق الشاشة
