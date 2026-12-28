@@ -1199,7 +1199,54 @@ footer {
   </div>
 
 </section>
+<section id="imageTranslationScreen">
 
+  <div>
+    <label>من:</label>
+    <select id="cameraFromLanguage">
+      <option value="en" selected>الإنجليزية</option>
+      <option value="ar">العربية</option>
+      <option value="fr">الفرنسية</option>
+      <option value="de">الألمانية</option>
+      <option value="es">الإسبانية</option>
+      <option value="tr">التركية</option>
+      <option value="hi">الهندية</option>
+      <option value="ja">اليابانية</option>
+      <option value="zh">الصينية</option>
+    </select>
+  </div>
+
+  <div>
+    <label>إلى:</label>
+    <select id="cameraToLanguage">
+      <option value="ar" selected>العربية</option>
+      <option value="en">الإنجليزية</option>
+      <option value="fr">الفرنسية</option>
+      <option value="de">الألمانية</option>
+      <option value="es">الإسبانية</option>
+      <option value="tr">التركية</option>
+      <option value="hi">الهندية</option>
+      <option value="ja">اليابانية</option>
+      <option value="zh">الصينية</option>
+    </select>
+  </div>
+
+  <div class="camera-preview">
+    <video id="cameraVideo" autoplay playsinline muted></video>
+    <canvas id="cameraOverlay"></canvas>
+  </div>
+
+  <div id="cameraStatus">اضغط تشغيل الكاميرا للبدء</div>
+
+  <button type="button" id="cameraStartButton">
+    تشغيل الكاميرا
+  </button>
+
+  <button type="button" id="cameraCloseButton">
+    رجوع
+  </button>
+
+</section>
 <script>
 function openLiveScreen() {
   document.getElementById("liveScreen").style.display = "grid";
