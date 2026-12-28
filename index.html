@@ -1313,7 +1313,40 @@ async function startImageCamera() {
 
   button.disabled = false;
 }
+// قراءة النص من إطار الكاميرا
+async function scanImageText() {
+  const video = document.getElementById("cameraVideo");
+  const status = document.getElementById("cameraStatus");
+  const result = document.getElementById("imageOCRResult");
 
+  if (!imageCameraStream) {
+    status.textContent = "شغّل الكاميرا أولاً";
+    return;
+  }
+
+  try {
+    status.textContent = "جارٍ قراءة النص...";
+
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const context = canvas.getContext("2d");
+    context.drawImage(video, 0, 0);
+
+    const worker = await Tesseract.createWorker("eng");
+    const recognition = await worker.recognize(canvas);
+
+    result.textContent = recognition.data.text || "لم يتم العثور على نص";
+
+    await worker.terminate();
+
+    status.textContent = "اكتملت قراءة النص";
+  } catch (error) {
+    status.textContent = "حدث خطأ أثناء قراءة النص";
+    console.log("OCR error:", error);
+  }
+}
 // إيقاف الكاميرا وإغلاق الشاشة
 function closeImageTranslationScreen() {
   if (imageCameraStream) {
