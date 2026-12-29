@@ -1341,6 +1341,7 @@ async function scanImageText() {
 
   try {
     status.textContent = "جارٍ تحسين الصورة وقراءة النص...";
+await new Promise(resolve => setTimeout(resolve, 500));
 
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(video.videoWidth * 1.5);
