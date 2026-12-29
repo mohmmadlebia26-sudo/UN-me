@@ -903,6 +903,21 @@ footer {
   height: 100%;
   object-fit: cover;
 }
+#capturedImage {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #17243D;
+}
+
+.camera-preview.captured #cameraVideo {
+  display: none;
+}
+
+.camera-preview.captured #capturedImage {
+  display: block;
+}
 
 #cameraOverlay {
   position: absolute;
