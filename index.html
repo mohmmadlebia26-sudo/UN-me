@@ -1313,7 +1313,7 @@ status.textContent =
   "دقة الكاميرا: " +
   cameraSettings.width + " × " +
   cameraSettings.height;
-    button.textContent = "إعادة تشغيل الكاميرا";
+    button.style.display = "none";
 
   } catch (error) {
     status.textContent = "تعذر تشغيل الكاميرا. تحقق من إذن الكاميرا.";
