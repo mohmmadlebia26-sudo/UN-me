@@ -1350,7 +1350,7 @@ async function scanImageText() {
 
     worker = await Tesseract.createWorker("eng");
 
-    await worker.setParameters({
+    //await worker.setParameters({
       tessedit_pageseg_mode: "8"
     });
 
