@@ -1367,7 +1367,7 @@ await new Promise(resolve => setTimeout(resolve, 500));
      // tessedit_pageseg_mode: "8"
   //  });
 
-    const recognition = await worker.recognize(canvas);
+    const recognition = await imageOCRWorker.recognize(canvas);
 
     result.textContent =
       recognition.data.text.trim() || "لم يتم العثور على نص";
