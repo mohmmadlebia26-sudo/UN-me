@@ -1377,11 +1377,20 @@ function captureImagePhoto() {
   }
 
   if (preview.classList.contains("captured")) {
-    preview.classList.remove("captured");
-    button.textContent = "التقاط الصورة";
-    status.textContent = "وجّه الكاميرا والتقط صورة جديدة";
-    return;
-  }
+  preview.classList.remove("captured");
+
+  capturedImageCanvas.width = 0;
+  capturedImageCanvas.height = 0;
+  capturedImageCanvas = null;
+
+  image.removeAttribute("src");
+
+  document.getElementById("imageOCRResult").textContent = "";
+
+  button.textContent = "التقاط الصورة";
+  status.textContent = "وجّه الكاميرا والتقط صورة جديدة";
+  return;
+}
 
   capturedImageCanvas = document.createElement("canvas");
   capturedImageCanvas.width = video.videoWidth;
