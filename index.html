@@ -1359,35 +1359,27 @@ function captureImagePhoto() {
 }
 
 // قراءة النص من كامل إطار الكاميرا
+
 async function scanImageText() {
-  const video = document.getElementById("cameraVideo");
   const status = document.getElementById("cameraStatus");
   const result = document.getElementById("imageOCRResult");
 
-  if (!imageCameraStream) {
-    status.textContent = "شغّل الكاميرا أولاً";
+  if (!capturedImageCanvas) {
+    status.textContent = "التقط صورة أولاً";
     return;
   }
-
-  if (!video.videoWidth || !video.videoHeight) {
-    status.textContent = "انتظر حتى تظهر صورة الكاميرا";
-    return;
-  }
-
-  
 
   try {
     status.textContent = "جارٍ تحسين الصورة وقراءة النص...";
-await new Promise(resolve => setTimeout(resolve, 500));
 
     const canvas = document.createElement("canvas");
-    canvas.width = Math.round(video.videoWidth * 1.5);
-    canvas.height = Math.round(video.videoHeight * 1.5);
+    canvas.width = Math.round(capturedImageCanvas.width * 1.5);
+    canvas.height = Math.round(capturedImageCanvas.height * 1.5);
 
     const context = canvas.getContext("2d");
     context.filter = "grayscale(1) contrast(1.5)";
     context.drawImage(
-      video,
+      capturedImageCanvas,
       0,
       0,
       canvas.width,
@@ -1395,13 +1387,11 @@ await new Promise(resolve => setTimeout(resolve, 500));
     );
 
     if (!imageOCRWorker) {
-  status.textContent = "جارٍ تحميل محرك القراءة لأول مرة...";
-  imageOCRWorker = await Tesseract.createWorker("eng");
-}
+      status.textContent = "جارٍ تحميل محرك القراءة لأول مرة...";
+      imageOCRWorker = await Tesseract.createWorker("eng");
+    }
 
-    //await worker.setParameters({
-     // tessedit_pageseg_mode: "8"
-  //  });
+    status.textContent = "جارٍ قراءة النص...";
 
     const recognition = await imageOCRWorker.recognize(canvas);
 
@@ -1413,9 +1403,9 @@ await new Promise(resolve => setTimeout(resolve, 500));
   } catch (error) {
     status.textContent = "حدث خطأ أثناء قراءة النص";
     console.log("OCR error:", error);
-
-  } 
+  }
 }
+
 // إيقاف الكاميرا وإغلاق الشاشة
 function closeImageTranslationScreen() {
   if (imageCameraStream) {
