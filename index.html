@@ -1303,7 +1303,13 @@ async function startImageCamera() {
     video.srcObject = imageCameraStream;
     await video.play();
 
-    status.textContent = "الكاميرا تعمل الآن";
+    const cameraSettings =
+  imageCameraStream.getVideoTracks()[0].getSettings();
+
+status.textContent =
+  "دقة الكاميرا: " +
+  cameraSettings.width + " × " +
+  cameraSettings.height;
     button.textContent = "إعادة تشغيل الكاميرا";
 
   } catch (error) {
