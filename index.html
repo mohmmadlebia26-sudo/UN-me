@@ -1417,11 +1417,34 @@ async function scanImageText() {
       paddleOCR = await window.createPaddleOCR();
     }
 
-    status.textContent = "جارٍ قراءة الصورة...";
+    status.textContent = "جارٍ تجهيز الصورة للقراءة...";
 
-    const [ocrResult] = await paddleOCR.predict(
-      capturedImageCanvas
-    );
+const ocrCanvas = document.createElement("canvas");
+
+const maxSide = 1280;
+const scale = Math.min(
+  1,
+  maxSide / Math.max(
+    capturedImageCanvas.width,
+    capturedImageCanvas.height
+  )
+);
+
+ocrCanvas.width = Math.round(capturedImageCanvas.width * scale);
+ocrCanvas.height = Math.round(capturedImageCanvas.height * scale);
+
+const ocrContext = ocrCanvas.getContext("2d");
+ocrContext.drawImage(
+  capturedImageCanvas,
+  0,
+  0,
+  ocrCanvas.width,
+  ocrCanvas.height
+);
+
+status.textContent = "جارٍ قراءة الصورة...";
+
+const [ocrResult] = await paddleOCR.predict(ocrCanvas);
 
     const recognizedText = ocrResult.items
       .map(item => item.text)
