@@ -1382,6 +1382,7 @@ scanImageText();
 
 // قراءة النص من كامل إطار الكاميرا
 
+
 async function scanImageText() {
   const status = document.getElementById("cameraStatus");
   const result = document.getElementById("imageOCRResult");
@@ -1392,45 +1393,33 @@ async function scanImageText() {
   }
 
   try {
-    status.textContent = "جارٍ تحسين الصورة وقراءة النص...";
+    status.textContent = "جارٍ تجهيز محرك القراءة...";
 
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(capturedImageCanvas.width * 1.5);
-    canvas.height = Math.round(capturedImageCanvas.height * 1.5);
-
-    const context = canvas.getContext("2d");
-    context.filter = "grayscale(1) contrast(1.5)";
-    context.drawImage(
-      capturedImageCanvas,
-      0,
-      0,
-      canvas.width,
-      canvas.height
-    );
-
-    if (!imageOCRWorker) {
-      status.textContent = "جارٍ تحميل محرك القراءة لأول مرة...";
-      imageOCRWorker = await Tesseract.createWorker("eng");
+    if (!paddleOCR) {
+      paddleOCR = await window.createPaddleOCR();
     }
 
-    status.textContent = "جارٍ قراءة النص...";
+    status.textContent = "جارٍ قراءة الصورة...";
 
-await imageOCRWorker.setParameters({
-  tessedit_pageseg_mode: "6"
-});
+    const [ocrResult] = await paddleOCR.predict(
+      capturedImageCanvas
+    );
 
-    const recognition = await imageOCRWorker.recognize(canvas);
+    const recognizedText = ocrResult.items
+      .map(item => item.text)
+      .join("\n");
 
     result.textContent =
-      recognition.data.text.trim() || "لم يتم العثور على نص";
+      recognizedText.trim() || "لم يتم العثور على نص";
 
     status.textContent = "اكتملت قراءة النص";
 
   } catch (error) {
-    status.textContent = "حدث خطأ أثناء قراءة النص";
-    console.log("OCR error:", error);
+    status.textContent = "تعذر تشغيل محرك القراءة";
+    console.log("PaddleOCR error:", error);
   }
 }
+
 
 // إيقاف الكاميرا وإغلاق الشاشة
 function closeImageTranslationScreen() {
