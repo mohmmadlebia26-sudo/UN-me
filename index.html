@@ -1442,7 +1442,7 @@ async function scanImageText() {
     status.textContent = "اكتملت قراءة النص";
 
   } catch (error) {
-    status.textContent = "تعذر تشغيل محرك القراءة";
+    status.textContent = "خطأ: " + (error.message || error);
     console.log("PaddleOCR error:", error);
   }
 }
