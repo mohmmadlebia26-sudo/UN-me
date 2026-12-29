@@ -1358,7 +1358,10 @@ await new Promise(resolve => setTimeout(resolve, 500));
       canvas.height
     );
 
-    worker = await Tesseract.createWorker("eng");
+    if (!imageOCRWorker) {
+  status.textContent = "جارٍ تحميل محرك القراءة لأول مرة...";
+  imageOCRWorker = await Tesseract.createWorker("eng");
+}
 
     //await worker.setParameters({
      // tessedit_pageseg_mode: "8"
