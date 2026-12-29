@@ -1294,11 +1294,13 @@ async function startImageCamera() {
     button.disabled = true;
 
     imageCameraStream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: { ideal: "environment" }
-      },
-      audio: false
-    });
+  video: {
+    facingMode: { ideal: "environment" },
+    width: { ideal: 1920 },
+    height: { ideal: 1080 }
+  },
+  audio: false
+});
 
     video.srcObject = imageCameraStream;
     await video.play();
