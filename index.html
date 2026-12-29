@@ -1203,58 +1203,42 @@ footer {
   </div>
 
 </section>
+
 <section id="imageTranslationScreen">
-
-  <div>
-    <label>من:</label>
-    <select id="cameraFromLanguage">
-      <option value="en" selected>الإنجليزية</option>
-      <option value="ar">العربية</option>
-      <option value="fr">الفرنسية</option>
-      <option value="de">الألمانية</option>
-      <option value="es">الإسبانية</option>
-      <option value="tr">التركية</option>
-      <option value="hi">الهندية</option>
-      <option value="ja">اليابانية</option>
-      <option value="zh">الصينية</option>
-    </select>
-  </div>
-
-  <div>
-    <label>إلى:</label>
-    <select id="cameraToLanguage">
-      <option value="ar" selected>العربية</option>
-      <option value="en">الإنجليزية</option>
-      <option value="fr">الفرنسية</option>
-      <option value="de">الألمانية</option>
-      <option value="es">الإسبانية</option>
-      <option value="tr">التركية</option>
-      <option value="hi">الهندية</option>
-      <option value="ja">اليابانية</option>
-      <option value="zh">الصينية</option>
-    </select>
-  </div>
 
   <div class="camera-preview">
     <video id="cameraVideo" autoplay playsinline muted></video>
+    <img id="capturedImage" alt="الصورة الملتقطة">
     <canvas id="cameraOverlay"></canvas>
   </div>
 
-  <div id="cameraStatus">اضغط تشغيل الكاميرا للبدء</div>
+  <div id="cameraStatus">شغّل الكاميرا لالتقاط صورة</div>
 
-  <button type="button" id="cameraStartButton" onclick="startImageCamera()">
+  <button type="button" id="cameraStartButton"
+    onclick="startImageCamera()">
     تشغيل الكاميرا
   </button>
-<button type="button" onclick="scanImageText()">
-  قراءة النص
-</button>
 
-<div id="imageOCRResult"></div>
-  <button type="button" id="cameraCloseButton" onclick="closeImageTranslationScreen()">
+  <button type="button" id="captureImageButton"
+    onclick="captureImagePhoto()">
+    التقاط الصورة
+  </button>
+
+  <div id="imageOCRResult"></div>
+
+  <div class="image-result-actions">
+    <button type="button" id="copyImageResult">نسخ</button>
+    <button type="button" id="speakImageResult">استماع</button>
+    <button type="button" id="shareImageResult">مشاركة</button>
+  </div>
+
+  <button type="button" id="cameraCloseButton"
+    onclick="closeImageTranslationScreen()">
     رجوع
   </button>
 
 </section>
+
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
