@@ -1394,6 +1394,10 @@ async function scanImageText() {
 
     status.textContent = "جارٍ قراءة النص...";
 
+await imageOCRWorker.setParameters({
+  tessedit_pageseg_mode: "6"
+});
+
     const recognition = await imageOCRWorker.recognize(canvas);
 
     result.textContent =
