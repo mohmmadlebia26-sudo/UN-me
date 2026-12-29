@@ -13,7 +13,7 @@ window.createPaddleOCR = async function() {
   window.paddleOCRPromise = PaddleOCR.create({
     lang: "en",
     ocrVersion: "PP-OCRv5",
-    worker: false,
+    worker: true,
     ortOptions: {
       backend: "wasm",
       wasmPaths: "https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/",
