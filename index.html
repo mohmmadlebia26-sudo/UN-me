@@ -1257,6 +1257,26 @@ footer {
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
+<script type="module">
+import { PaddleOCR } from "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm";
+
+window.createPaddleOCR = async function() {
+  if (window.paddleOCRInstance) {
+    return window.paddleOCRInstance;
+  }
+
+  window.paddleOCRInstance = await PaddleOCR.create({
+    lang: "en",
+    ocrVersion: "PP-OCRv5",
+    ortOptions: {
+      backend: "wasm"
+    }
+  });
+
+  return window.paddleOCRInstance;
+};
+</script>
+
 <script>
 let imageCameraStream = null;
 let imageOCRWorker = null;
