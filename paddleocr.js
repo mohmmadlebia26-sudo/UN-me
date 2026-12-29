@@ -1,6 +1,3 @@
-
-import { PaddleOCR } from "@paddleocr/paddleocr-js";
-
 window.createPaddleOCR = async function() {
   if (window.paddleOCRInstance) {
     return window.paddleOCRInstance;
@@ -10,17 +7,21 @@ window.createPaddleOCR = async function() {
     return window.paddleOCRPromise;
   }
 
-  window.paddleOCRPromise = PaddleOCR.create({
-    lang: "en",
-    ocrVersion: "PP-OCRv5",
-    worker: true,
-    ortOptions: {
-      backend: "wasm",
-      wasmPaths: "https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/",
-      numThreads: 2,
-      simd: true
-    }
-  });
+  window.paddleOCRPromise = (async () => {
+    const { PaddleOCR } = await import("@paddleocr/paddleocr-js");
+
+    return await PaddleOCR.create({
+      lang: "en",
+      ocrVersion: "PP-OCRv5",
+      worker: true,
+      ortOptions: {
+        backend: "wasm",
+        wasmPaths: "https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/",
+        numThreads: 2,
+        simd: true
+      }
+    });
+  })();
 
   try {
     window.paddleOCRInstance = await window.paddleOCRPromise;
