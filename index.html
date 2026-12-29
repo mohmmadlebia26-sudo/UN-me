@@ -1378,11 +1378,7 @@ await new Promise(resolve => setTimeout(resolve, 500));
     status.textContent = "حدث خطأ أثناء قراءة النص";
     console.log("OCR error:", error);
 
-  } finally {
-    if (worker) {
-      await worker.terminate();
-    }
-  }
+  } 
 }
 // إيقاف الكاميرا وإغلاق الشاشة
 function closeImageTranslationScreen() {
