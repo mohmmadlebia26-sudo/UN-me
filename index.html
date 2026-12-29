@@ -1354,9 +1354,7 @@ async function scanImageText() {
      // tessedit_pageseg_mode: "8"
   //  });
 
-    const recognition = await worker.recognize(
-  "https://tesseract.projectnaptha.com/img/eng_bw.png"
-);
+    const recognition = await worker.recognize(canvas);
 
     result.textContent =
       recognition.data.text.trim() || "لم يتم العثور على نص";
