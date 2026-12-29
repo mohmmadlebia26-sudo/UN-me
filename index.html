@@ -1322,6 +1322,42 @@ status.textContent =
 
   button.disabled = false;
 }
+
+function captureImagePhoto() {
+  const video = document.getElementById("cameraVideo");
+  const preview = document.querySelector(
+    "#imageTranslationScreen .camera-preview"
+  );
+  const image = document.getElementById("capturedImage");
+  const status = document.getElementById("cameraStatus");
+  const button = document.getElementById("captureImageButton");
+
+  if (!imageCameraStream || !video.videoWidth) {
+    status.textContent = "شغّل الكاميرا أولاً";
+    return;
+  }
+
+  if (preview.classList.contains("captured")) {
+    preview.classList.remove("captured");
+    button.textContent = "التقاط الصورة";
+    status.textContent = "وجّه الكاميرا والتقط صورة جديدة";
+    return;
+  }
+
+  capturedImageCanvas = document.createElement("canvas");
+  capturedImageCanvas.width = video.videoWidth;
+  capturedImageCanvas.height = video.videoHeight;
+
+  const context = capturedImageCanvas.getContext("2d");
+  context.drawImage(video, 0, 0);
+
+  image.src = capturedImageCanvas.toDataURL("image/jpeg", 0.95);
+
+  preview.classList.add("captured");
+  button.textContent = "إعادة التصوير";
+  status.textContent = "تم التقاط الصورة بنجاح";
+}
+
 // قراءة النص من كامل إطار الكاميرا
 async function scanImageText() {
   const video = document.getElementById("cameraVideo");
