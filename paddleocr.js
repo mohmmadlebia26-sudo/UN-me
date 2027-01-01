@@ -1,3 +1,4 @@
+
 window.createPaddleOCR = async function() {
   if (window.paddleOCRInstance) {
     return window.paddleOCRInstance;
@@ -11,8 +12,8 @@ window.createPaddleOCR = async function() {
     const { PaddleOCR } = await import("@paddleocr/paddleocr-js");
 
     return await PaddleOCR.create({
-      lang: "en",
-      ocrVersion: "PP-OCRv5",
+      textDetectionModelName: "PP-OCRv6_tiny_det",
+      textRecognitionModelName: "PP-OCRv6_tiny_rec",
       worker: true,
       ortOptions: {
         backend: "wasm",
