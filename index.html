@@ -2028,6 +2028,17 @@ myMic.addEventListener("click", function() {
   };
 })();
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => {
+        console.log("UN me cache is ready");
+      })
+      .catch(error => {
+        console.error("Cache registration error:", error);
+      });
+  });
+}
 </script>
 </body>
 </html>
